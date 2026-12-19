@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abstract &amp; Objectives · iBrandU Fracture Detection AI</title>
+<meta name="description" content="Abstract, objectives, outcomes and scope of the Enhanced Bone Fracture Detection mini project by Team iBrandU, Vardhaman College of Engineering.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d6fe0'/%3E%3Cpath d='M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="abstract">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">iBrandU</span>
+        <span class="brand-sub">Fracture Detection AI</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="abstract.html" class="active">Abstract</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="results.html">Results</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="team.html">Team</a>
+      <a href="demo.html" class="nav-cta">Try the Demo</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Abstract &amp; Objectives</div>
+    <h1>Abstract, Objectives &amp; Outcomes</h1>
+    <p>The motivation, goals and expected deliverables of the project — as submitted in the approved
+      proposal for Batch 24MPCS-A06.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose reveal">
+    <span class="eyebrow">Abstract</span>
+    <h2 style="margin-bottom:20px;">Why this project matters</h2>
+    <p>Bone fracture detection is an important task in medical diagnosis, as early and accurate detection
+      helps improve patient treatment and recovery. Traditional examination of X-ray images by radiologists
+      can be time-consuming and may occasionally miss subtle fractures — especially under heavy reporting
+      workloads in busy hospitals.</p>
+    <p>This project proposes an <b>enhanced bone fracture detection system using deep learning</b> to
+      automatically analyze X-ray images. The system detects the presence of a fracture, classifies the
+      fracture type (such as <b>transverse, oblique, spiral, or comminuted</b>), and highlights the fracture
+      location in the X-ray image. A <b>Convolutional Neural Network (CNN)</b> is used for feature extraction
+      and fracture classification, while <b>localization techniques</b> (Grad-CAM++) are used to identify the
+      affected region.</p>
+    <p>The model is trained and tested using labelled X-ray datasets, and its performance is evaluated using
+      metrics such as <b>accuracy, precision, recall, and F1-score</b>. By combining fracture detection,
+      fracture type classification, and localization into a single system, this project aims to support
+      healthcare professionals by providing faster and more accurate analysis of X-ray images. The proposed
+      approach demonstrates the potential of deep learning to improve medical image analysis and assist in
+      clinical decision-making.</p>
+    <div class="keywords">
+      <span class="chip">Deep Learning</span>
+      <span class="chip">Convolutional Neural Networks</span>
+      <span class="chip">Transfer Learning</span>
+      <span class="chip">ResNet-50</span>
+      <span class="chip">Grad-CAM++</span>
+      <span class="chip">Medical Imaging</span>
+      <span class="chip">Radiography</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;border-block:1px solid var(--line);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Goals</span>
+      <h2>Objectives</h2>
+      <p>Three focused objectives, stated in the approved proposal.</p>
+    </div>
+    <ol class="obj-list" style="max-width:860px;">
+      <li class="reveal">
+        <div>
+          <b>Automatic fracture detection</b>
+          <p>To develop a deep learning model for automatic bone fracture detection from X-ray images,
+            replacing manual, fatigue-prone screening with a consistent first-pass analysis.</p>
+        </div>
+      </li>
+      <li class="reveal" style="--d:.08s">
+        <div>
+          <b>Fracture-type classification</b>
+          <p>To classify the detected fractures into different types — transverse, oblique, spiral and
+            comminuted — so the output is directly useful for clinical communication.</p>
+        </div>
+      </li>
+      <li class="reveal" style="--d:.16s">
+        <div>
+          <b>Region localization</b>
+          <p>To localize and highlight the fracture region on the X-ray image, making the finding easier
+            to review and verify at a glance.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Deliverables</span>
+      <h2>Expected outcomes</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal">
+        <span class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+        <h3>Accurate detection system</h3>
+        <p>An accurate and efficient system for automatic bone fracture detection, achieving
+          <b style="color:var(--ink-900)">94.2% test accuracy</b> on the held-out evaluation split.</p>
+      </article>
+      <article class="card teal reveal" style="--d:.1s">
+        <span class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h14"/><path d="M18 15l3 3-3 3"/></svg>
+        </span>
+        <h3>Correct type classification</h3>
+        <p>Correct classification of different types of bone fractures, with per-class precision and recall
+          reported for all four fracture patterns.</p>
+      </article>
+      <article class="card reveal" style="--d:.2s">
+        <span class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>
+        </span>
+        <h3>Clear visualization</h3>
+        <p>Clear visualization of the fracture location to support faster diagnosis — a heatmap and bounding
+          box rendered directly on the input radiograph.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Boundaries</span>
+      <h2>Scope &amp; limitations</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card reveal">
+        <h3>In scope</h3>
+        <ul class="checklist">
+          <li><span class="tick">✓</span><span>Extremity radiographs (wrist, forearm, hand, elbow, shoulder) in PA / AP views.</span></li>
+          <li><span class="tick">✓</span><span>Five-class output: normal, transverse, oblique, spiral, comminuted.</span></li>
+          <li><span class="tick">✓</span><span>Single-image analysis with heatmap + bounding-box overlay.</span></li>
+          <li><span class="tick">✓</span><span>Reproducible training pipeline with published evaluation metrics.</span></li>
+        </ul>
+      </article>
+      <article class="card teal reveal" style="--d:.1s">
+        <h3>Current limitations</h3>
+        <ul class="checklist">
+          <li><span class="tick">✓</span><span>Educational prototype — <b>not a certified medical device</b> and not for clinical use.</span></li>
+          <li><span class="tick">✓</span><span>Performance depends on image quality; very low-dose or motion-blurred films may degrade results.</span></li>
+          <li><span class="tick">✓</span><span>Rare fracture patterns (e.g., greenstick, stress fractures) are grouped outside the four target types.</span></li>
+          <li><span class="tick">✓</span><span>Single-view analysis; multi-view study-level reasoning is future work.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="index.html" style="color:#fff;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">iBrandU</span>
+            <span class="brand-sub">Fracture Detection AI</span>
+          </span>
+        </a>
+        <p>Enhanced Bone Fracture Detection using Deep Learning with Fracture Type Classification and
+          Localization. Mini project by Team iBrandU, Department of Computer Science &amp; Engineering,
+          Vardhaman College of Engineering (Autonomous), affiliated to JNTUH, accredited by NAAC A++.</p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="abstract.html">Abstract &amp; Objectives</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="results.html">Results &amp; Metrics</a></li>
+          <li><a href="demo.html">Live Demo</a></li>
+          <li><a href="team.html">Team &amp; Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>perumandlasunethra@gmail.com</li>
+          <li>Ibrahim4ug@gmail.com</li>
+          <li>a.bhanuprasad@vardhaman.org</li>
+          <li>Kacharam, Shamshabad,<br>Hyderabad – 501 218, Telangana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year">2026</span> <b>Team iBrandU</b> · Batch 24MPCS-A06 · Mini Project 2026–27</div>
+      <div>Department of CSE · Vardhaman College of Engineering</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

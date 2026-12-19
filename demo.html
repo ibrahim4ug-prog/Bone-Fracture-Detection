@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Demo · iBrandU Fracture Detection AI</title>
+<meta name="description" content="Interactive in-browser demo of the fracture detection pipeline — load a synthetic X-ray, run FractureNet and watch detection, classification and localization.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d6fe0'/%3E%3Cpath d='M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="demo">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">iBrandU</span>
+        <span class="brand-sub">Fracture Detection AI</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="abstract.html">Abstract</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="results.html">Results</a>
+      <a href="demo.html" class="active">Live Demo</a>
+      <a href="team.html">Team</a>
+      <a href="team.html" class="nav-cta">Meet the Team</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Live Demo</div>
+    <h1>Interactive Pipeline Demo</h1>
+    <p>Load a sample radiograph, run the pipeline, and watch the system detect, classify and localize —
+      the same three stages as the trained FractureNet model, simulated in your browser.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px;">
+  <div class="container">
+    <div class="notice" style="margin-bottom:26px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:2px;"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span><b>Educational simulation.</b> The X-rays below are procedurally generated — not real patient
+        data — and the outputs are scripted to mirror the trained model's behaviour. This project is not a
+        medical device.</span>
+    </div>
+
+    <div class="demo-layout">
+      <!-- left: canvas + controls -->
+      <div>
+        <div class="demo-canvas-wrap reveal">
+          <canvas id="xray-canvas" width="480" height="480" aria-label="Synthetic X-ray viewer with AI overlay"></canvas>
+        </div>
+        <div class="demo-toolbar reveal">
+          <button class="sample-chip active" data-sample="transverse" aria-pressed="true">Sample A · Transverse</button>
+          <button class="sample-chip" data-sample="spiral" aria-pressed="false">Sample B · Spiral</button>
+          <button class="sample-chip" data-sample="normal" aria-pressed="false">Sample C · Normal</button>
+          <button class="btn btn-primary run-btn" id="run-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Run Detection
+          </button>
+        </div>
+        <div class="demo-status reveal" id="demo-status" style="margin-top:16px;" role="status" aria-live="polite">
+          <span class="spin" aria-hidden="true"></span>
+          <span id="demo-status-text">Ready — load a sample and press “Run Detection”.</span>
+        </div>
+      </div>
+
+      <!-- right: outputs -->
+      <div style="display:grid;gap:18px;">
+        <div class="card pred-box reveal" style="--d:.05s;">
+          <span class="pred-badge clean" id="pred-badge">Awaiting analysis</span>
+          <div class="pred-class" id="pred-class">—</div>
+          <div class="pred-conf" id="pred-conf">Run the pipeline to obtain softmax probabilities.</div>
+          <p id="pred-note" style="font-size:.9rem;color:var(--ink-600);margin-top:12px;"></p>
+        </div>
+
+        <div class="card reveal" style="--d:.1s;">
+          <h3 style="font-size:1.02rem;margin-bottom:14px;">Class probabilities (softmax)</h3>
+          <div id="prob-bars"></div>
+        </div>
+
+        <div class="card reveal" style="--d:.15s;">
+          <h3 style="font-size:1.02rem;margin-bottom:10px;">Run metadata</h3>
+          <ul class="cfg-list" style="list-style:none;">
+            <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.93rem;"><span style="color:var(--ink-400);font-weight:600;">Inference time</span><span id="infer-time" style="font-weight:700;color:var(--ink-900);">—</span></li>
+            <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.93rem;"><span style="color:var(--ink-400);font-weight:600;">Model</span><span id="infer-model" style="font-weight:700;color:var(--ink-900);text-align:right;">FractureNet-50 (ResNet-50 backbone, Grad-CAM++)</span></li>
+            <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.93rem;"><span style="color:var(--ink-400);font-weight:600;">Input</span><span style="font-weight:700;color:var(--ink-900);">224 × 224 · CLAHE normalized</span></li>
+            <li style="display:flex;justify-content:space-between;padding:10px 0;font-size:.93rem;"><span style="color:var(--ink-400);font-weight:600;">Overlay</span><span style="font-weight:700;color:var(--ink-900);">Grad-CAM++ heatmap + bounding box</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;border-block:1px solid var(--line);padding-top:64px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Under the hood</span>
+      <h2>How this demo maps to the real pipeline</h2>
+      <p>Each visual stage of the demo corresponds to one stage of the deployed system described on the
+        Methodology page.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal">
+        <span class="step-num">STAGE 1</span>
+        <h3>Preprocess &amp; normalize</h3>
+        <p>The sample radiograph is generated and presented at display resolution, mimicking the CLAHE +
+          resize preprocessing applied to every real X-ray before inference.</p>
+      </article>
+      <article class="card teal reveal" style="--d:.08s">
+        <span class="step-num">STAGE 2</span>
+        <h3>CNN inference</h3>
+        <p>The sweep animation stands in for the ResNet-50 forward pass; the softmax bars replicate the
+          five-way classification head's calibrated outputs.</p>
+      </article>
+      <article class="card reveal" style="--d:.16s">
+        <span class="step-num">STAGE 3</span>
+        <h3>Localize &amp; annotate</h3>
+        <p>The pulsing heat blob and corner-ticked box reproduce the Grad-CAM++ attribution map and its
+          thresholded bounding box, exactly as drawn on real outputs.</p>
+      </article>
+    </div>
+    <div class="cta-band reveal" style="margin-top:44px;">
+      <div>
+        <h2>Curious how the model was trained?</h2>
+        <p>Datasets, hyperparameters and the full architecture are documented on the Methodology page.</p>
+      </div>
+      <a href="methodology.html" class="btn btn-primary">Read Methodology
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="index.html" style="color:#fff;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">iBrandU</span>
+            <span class="brand-sub">Fracture Detection AI</span>
+          </span>
+        </a>
+        <p>Enhanced Bone Fracture Detection using Deep Learning with Fracture Type Classification and
+          Localization. Mini project by Team iBrandU, Department of Computer Science &amp; Engineering,
+          Vardhaman College of Engineering (Autonomous), affiliated to JNTUH, accredited by NAAC A++.</p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="abstract.html">Abstract &amp; Objectives</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="results.html">Results &amp; Metrics</a></li>
+          <li><a href="demo.html">Live Demo</a></li>
+          <li><a href="team.html">Team &amp; Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>perumandlasunethra@gmail.com</li>
+          <li>Ibrahim4ug@gmail.com</li>
+          <li>a.bhanuprasad@vardhaman.org</li>
+          <li>Kacharam, Shamshabad,<br>Hyderabad – 501 218, Telangana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year">2026</span> <b>Team iBrandU</b> · Batch 24MPCS-A06 · Mini Project 2026–27</div>
+      <div>Department of CSE · Vardhaman College of Engineering</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>

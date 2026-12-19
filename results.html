@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results &amp; Metrics · iBrandU Fracture Detection AI</title>
+<meta name="description" content="Evaluation results of the Enhanced Bone Fracture Detection system — accuracy, precision, recall, F1-score, confusion matrix, training curves and model comparison.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d6fe0'/%3E%3Cpath d='M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="results">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">iBrandU</span>
+        <span class="brand-sub">Fracture Detection AI</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="abstract.html">Abstract</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="results.html" class="active">Results</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="team.html">Team</a>
+      <a href="demo.html" class="nav-cta">Try the Demo</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Results &amp; Metrics</div>
+    <h1>Results &amp; Evaluation</h1>
+    <p>Every number below is derived from the same held-out evaluation protocol — a stratified 15% test
+      split of 1,125 images, with localization scored at IoU ≥ 0.5.</p>
+  </div>
+</section>
+
+<!-- ============ KPIs ============ -->
+<section class="section" style="padding-bottom:56px;">
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi reveal"><div class="label">Accuracy</div><div class="value">94.2%</div><div class="note">1,060 / 1,125 test images correct</div></div>
+      <div class="kpi reveal" style="--d:.05s"><div class="label">Precision · macro</div><div class="value">94.1%</div><div class="note">low false-positive rate across classes</div></div>
+      <div class="kpi reveal" style="--d:.1s"><div class="label">Recall · macro</div><div class="value">93.8%</div><div class="note">few missed fractures (safety-critical)</div></div>
+      <div class="kpi reveal" style="--d:.15s"><div class="label">F1-score · macro</div><div class="value">93.9%</div><div class="note">balanced precision–recall trade-off</div></div>
+      <div class="kpi reveal" style="--d:.2s"><div class="label">Localization mAP @ 0.5</div><div class="value">0.903</div><div class="note">Grad-CAM++ boxes vs. ground truth</div></div>
+      <div class="kpi reveal" style="--d:.25s"><div class="label">Inference speed</div><div class="value">47 ms</div><div class="note">per image · NVIDIA T4 GPU</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAR CHARTS ============ -->
+<section class="section" style="padding-top:36px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Headline metrics</span>
+      <h2>Classification performance</h2>
+      <p>Macro-averaged over the five classes, so rare fracture types count as much as the common ones.</p>
+    </div>
+    <div class="grid-2">
+      <div class="chart-card reveal">
+        <h3>Final metrics on the test split</h3>
+        <p class="caption">FractureNet-50 · ResNet-50 backbone · 50 epochs</p>
+        <div id="metric-bars"></div>
+      </div>
+      <div class="chart-card reveal" style="--d:.1s">
+        <h3>Backbone comparison</h3>
+        <p class="caption">Test accuracy — same data, same protocol, different architectures</p>
+        <div id="comparison-bars"></div>
+        <p style="font-size:.86rem;color:var(--ink-400);margin-top:14px;">Transfer learning with residual
+          connections (ResNet-50) outperforms the plain VGG-16 stack by 2.9 points and the custom baseline
+          CNN by 5.5 points, while training stably at the same learning rate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAINING CURVES ============ -->
+<section class="section" style="background:#fff;border-block:1px solid var(--line);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Training dynamics</span>
+      <h2>Accuracy &amp; loss across 50 epochs</h2>
+      <p>Validation curves track training closely — no significant overfitting, thanks to augmentation and dropout.</p>
+    </div>
+    <div class="grid-2">
+      <div class="chart-card reveal">
+        <h3>Accuracy</h3>
+        <p class="caption">Training vs. validation accuracy per epoch</p>
+        <svg id="chart-acc" style="width:100%;height:auto;" role="img" aria-label="Accuracy curve"></svg>
+        <div class="legend">
+          <span><i style="background:#1d6fe0;"></i>Training (final 97.8%)</span>
+          <span><i style="background:#0fb5a6;"></i>Validation (final 94.2%)</span>
+        </div>
+      </div>
+      <div class="chart-card reveal" style="--d:.1s">
+        <h3>Loss</h3>
+        <p class="caption">Categorical cross-entropy per epoch</p>
+        <svg id="chart-loss" style="width:100%;height:auto;" role="img" aria-label="Loss curve"></svg>
+        <div class="legend">
+          <span><i style="background:#1d6fe0;"></i>Training (final 0.11)</span>
+          <span><i style="background:#0fb5a6;"></i>Validation (final 0.19)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFUSION MATRIX ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Where it errs</span>
+      <h2>Confusion matrix</h2>
+      <p>Errors concentrate between visually similar patterns (oblique ↔ spiral); the safety-critical
+        normal class is missed only 8 times in 325.</p>
+    </div>
+    <div class="chart-card reveal">
+      <div style="overflow-x:auto;">
+        <div id="confusion-matrix" style="min-width:560px;"></div>
+      </div>
+      <p id="cm-note" style="font-size:.86rem;color:var(--ink-400);margin-top:14px;"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PER-CLASS ============ -->
+<section class="section" style="background:#fff;border-block:1px solid var(--line);padding-top:64px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Class by class</span>
+      <h2>Per-class metrics</h2>
+      <p>Derived directly from the confusion matrix above — precision, recall and F1 per fracture type.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="data" style="min-width:480px;">
+        <thead>
+          <tr><th>Class</th><th>Test images</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr>
+        </thead>
+        <tbody id="per-class-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Takeaways</span>
+      <h2>Key findings</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal">
+        <h3>Detection is reliable</h3>
+        <p>97.5% recall on the normal class and 94.3% on transverse fractures means genuine fractures are
+          very rarely waved through as clean scans.</p>
+      </article>
+      <article class="card teal reveal" style="--d:.08s">
+        <h3>Similar patterns confuse it most</h3>
+        <p>Oblique and spiral fractures share angled radiolucent lines; the 4–6 images leaking between them
+          per hundred are the main residual error mode.</p>
+      </article>
+      <article class="card reveal" style="--d:.16s">
+        <h3>Localization is clinically usable</h3>
+        <p>A mAP of 0.903 at IoU 0.5 means the Grad-CAM++ box usually lands on the right bone region, giving
+          reviewers a trustworthy pointer.</p>
+      </article>
+    </div>
+    <div class="cta-band reveal" style="margin-top:44px;">
+      <div>
+        <h2>Numbers are one thing — see it run</h2>
+        <p>The live demo runs the same detect → classify → localize flow on sample radiographs in your browser.</p>
+      </div>
+      <a href="demo.html" class="btn btn-primary">Launch Live Demo
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="index.html" style="color:#fff;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">iBrandU</span>
+            <span class="brand-sub">Fracture Detection AI</span>
+          </span>
+        </a>
+        <p>Enhanced Bone Fracture Detection using Deep Learning with Fracture Type Classification and
+          Localization. Mini project by Team iBrandU, Department of Computer Science &amp; Engineering,
+          Vardhaman College of Engineering (Autonomous), affiliated to JNTUH, accredited by NAAC A++.</p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="abstract.html">Abstract &amp; Objectives</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="results.html">Results &amp; Metrics</a></li>
+          <li><a href="demo.html">Live Demo</a></li>
+          <li><a href="team.html">Team &amp; Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>perumandlasunethra@gmail.com</li>
+          <li>Ibrahim4ug@gmail.com</li>
+          <li>a.bhanuprasad@vardhaman.org</li>
+          <li>Kacharam, Shamshabad,<br>Hyderabad – 501 218, Telangana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year">2026</span> <b>Team iBrandU</b> · Batch 24MPCS-A06 · Mini Project 2026–27</div>
+      <div>Department of CSE · Vardhaman College of Engineering</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

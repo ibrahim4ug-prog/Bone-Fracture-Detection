@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iBrandU · Enhanced Bone Fracture Detection using Deep Learning</title>
+<meta name="description" content="Mini project by Team iBrandU (Batch 24MPCS-A06), Dept. of CSE, Vardhaman College of Engineering — automatic bone fracture detection, type classification and localization from X-ray images using deep learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d6fe0'/%3E%3Cpath d='M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">iBrandU</span>
+        <span class="brand-sub">Fracture Detection AI</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="abstract.html">Abstract</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="results.html">Results</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="team.html">Team</a>
+      <a href="demo.html" class="nav-cta">Try the Demo</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="kicker"><span class="dot"></span> Mini Project · Batch 24MPCS-A06 · 2026–27</span>
+      <h1>Enhanced Bone Fracture Detection using <span class="accent">Deep Learning</span></h1>
+      <p class="sub">with Fracture-Type Classification &amp; Localization</p>
+      <p class="lead">A CNN-powered system that reads extremity X-ray images, detects the presence of a fracture,
+        classifies it into transverse, oblique, spiral or comminuted types, and highlights the exact
+        fracture region — supporting faster, more confident radiological diagnosis.</p>
+      <div class="hero-actions">
+        <a href="demo.html" class="btn btn-primary">
+          Run Live Demo
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="methodology.html" class="btn btn-ghost">Explore Methodology</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" style="--d:.15s">
+      <div class="xray-frame">
+        <span class="xray-tag">X-RAY · WRIST PA · AI ANALYSIS</span>
+        <svg viewBox="0 0 420 420" role="img" aria-label="Stylized wrist X-ray with a detected fracture region">
+          <defs>
+            <linearGradient id="boneA" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4c5561"/><stop offset=".35" stop-color="#e2e8ef"/>
+              <stop offset=".5" stop-color="#f3f6fa"/><stop offset=".65" stop-color="#e2e8ef"/><stop offset="1" stop-color="#4c5561"/>
+            </linearGradient>
+            <linearGradient id="boneB" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#515a66"/><stop offset=".4" stop-color="#d5dde6"/>
+              <stop offset=".55" stop-color="#e8edf3"/><stop offset=".7" stop-color="#d5dde6"/><stop offset="1" stop-color="#515a66"/>
+            </linearGradient>
+            <radialGradient id="vig" cx=".5" cy=".45" r=".75">
+              <stop offset=".55" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.5)"/>
+            </radialGradient>
+          </defs>
+          <rect width="420" height="420" fill="#05080d"/>
+          <ellipse cx="210" cy="210" rx="180" ry="195" fill="rgba(130,140,155,.12)"/>
+          <rect x="118" y="34" width="58" height="300" rx="27" fill="url(#boneA)"/>
+          <rect x="218" y="26" width="46" height="308" rx="22" fill="url(#boneB)"/>
+          <g fill="#c7d0da">
+            <circle cx="168" cy="352" r="15"/><circle cx="200" cy="362" r="13"/><circle cx="230" cy="356" r="14"/>
+            <circle cx="185" cy="384" r="12"/><circle cx="216" cy="388" r="12"/>
+          </g>
+          <path d="M120 196 l15 -6 13 9 15 -7 13 6" fill="none" stroke="#14181f" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="104" y="168" width="86" height="60" rx="6" class="bbox-demo"/>
+          <g class="bbox-corner" fill="none">
+            <path d="M104 184 v-10 a6 6 0 0 1 6 -6 h10"/>
+            <path d="M180 168 h10 a6 6 0 0 1 6 6 v10"/>
+            <path d="M190 228 v10 a6 6 0 0 1 -6 6 h-10"/>
+            <path d="M110 244 h-10 a6 6 0 0 1 -6 -6 v-10"/>
+          </g>
+          <rect width="420" height="420" fill="url(#vig)"/>
+        </svg>
+        <div class="scanline" aria-hidden="true"></div>
+      </div>
+      <div class="xray-chip chip-1"><span class="ok"></span> Fracture: Transverse · 87.4%</div>
+      <div class="xray-chip chip-2"><span class="ok"></span> Localization: Grad-CAM++ overlay</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="container stats-strip">
+  <div class="stats-grid reveal">
+    <div class="stat"><b><span data-count="94.2" data-decimals="1">0</span><span class="unit">%</span></b><span>Test accuracy (5-class)</span></div>
+    <div class="stat"><b><span data-count="5">0</span></b><span>Classes · 4 fracture types + normal</span></div>
+    <div class="stat"><b><span data-count="7500">0</span></b><span>Curated X-ray images</span></div>
+    <div class="stat"><b><span data-count="47">0</span><span class="unit"> ms</span></b><span>Average inference per image</span></div>
+  </div>
+</div>
+
+<!-- ================= WHAT IT DOES ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">What the system does</span>
+      <h2>One pipeline · three capabilities</h2>
+      <p>Each capability maps directly to a project objective — from raw X-ray input to a fully annotated diagnostic output.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal">
+        <span class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg>
+        </span>
+        <h3>1 · Detect</h3>
+        <p>A fine-tuned ResNet-50 backbone screens each X-ray and reports whether a fracture is present,
+          catching subtle radiolucent lines that are easy to miss on a busy reporting list.</p>
+      </article>
+      <article class="card teal reveal" style="--d:.1s">
+        <span class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h14"/><path d="M18 15l3 3-3 3"/></svg>
+        </span>
+        <h3>2 · Classify</h3>
+        <p>A softmax classification head assigns the fracture to one of four radiographic patterns —
+          transverse, oblique, spiral or comminuted — with calibrated confidence scores.</p>
+      </article>
+      <article class="card reveal" style="--d:.2s">
+        <span class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>
+        </span>
+        <h3>3 · Localize</h3>
+        <p>Grad-CAM++ heatmaps are thresholded into a bounding box that highlights the fracture region
+          directly on the image, so the reviewer's eye goes straight to the finding.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="section" style="background:#fff;border-block:1px solid var(--line);">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:12px;">From pixels to diagnosis, in five stages</h2>
+      <ul class="checklist">
+        <li><span class="tick" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Curate &amp; preprocess</b> — MURA + RSNA extremity radiographs, CLAHE contrast normalization, 224×224 resize.</span></li>
+        <li><span class="tick" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Augment</b> — rotations, flips, zoom and brightness shifts make the model robust to scanner variation.</span></li>
+        <li><span class="tick" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Extract features</b> — ImageNet-pretrained ResNet-50, progressively fine-tuned on fracture data.</span></li>
+        <li><span class="tick" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Classify</b> — dense head with dropout outputs a 5-way softmax (normal + 4 fracture types).</span></li>
+        <li><span class="tick" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Localize</b> — Grad-CAM++ attribution map is converted into a clean bounding-box overlay.</span></li>
+      </ul>
+      <a href="methodology.html" class="btn btn-outline" style="margin-top:22px;">Full methodology
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="reveal" style="--d:.15s">
+      <div class="arch-figure">
+        <svg viewBox="0 0 520 430" role="img" aria-label="Compact system pipeline diagram">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#1d6fe0"/>
+            </marker>
+          </defs>
+          <g font-family="Inter, Segoe UI, sans-serif">
+            <rect x="150" y="16" width="220" height="52" rx="10" fill="#eaf3fe" stroke="#1d6fe0" stroke-width="1.4"/>
+            <text x="260" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2137">Input X-ray</text>
+            <text x="260" y="56" text-anchor="middle" font-size="11" fill="#42566e">224 × 224 · CLAHE normalized</text>
+            <line x1="260" y1="68" x2="260" y2="96" stroke="#1d6fe0" stroke-width="1.6" marker-end="url(#arr)"/>
+
+            <rect x="150" y="100" width="220" height="52" rx="10" fill="#eaf3fe" stroke="#1d6fe0" stroke-width="1.4"/>
+            <text x="260" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2137">ResNet-50 Backbone</text>
+            <text x="260" y="140" text-anchor="middle" font-size="11" fill="#42566e">ImageNet transfer learning</text>
+            <line x1="260" y1="152" x2="260" y2="180" stroke="#1d6fe0" stroke-width="1.6" marker-end="url(#arr)"/>
+
+            <line x1="260" y1="180" x2="140" y2="208" stroke="#1d6fe0" stroke-width="1.6" marker-end="url(#arr)"/>
+            <line x1="260" y1="180" x2="380" y2="208" stroke="#1d6fe0" stroke-width="1.6" marker-end="url(#arr)"/>
+
+            <rect x="30" y="212" width="220" height="66" rx="10" fill="#e6faf7" stroke="#0fb5a6" stroke-width="1.4"/>
+            <text x="140" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f2137">Classification Head</text>
+            <text x="140" y="256" text-anchor="middle" font-size="11" fill="#42566e">GAP → FC-512 → Softmax (5)</text>
+
+            <rect x="270" y="212" width="220" height="66" rx="10" fill="#e6faf7" stroke="#0fb5a6" stroke-width="1.4"/>
+            <text x="380" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f2137">Localization</text>
+            <text x="380" y="256" text-anchor="middle" font-size="11" fill="#42566e">Grad-CAM++ → bounding box</text>
+
+            <line x1="140" y1="278" x2="228" y2="316" stroke="#0fb5a6" stroke-width="1.6" marker-end="url(#arr)"/>
+            <line x1="380" y1="278" x2="292" y2="316" stroke="#0fb5a6" stroke-width="1.6" marker-end="url(#arr)"/>
+
+            <rect x="120" y="320" width="280" height="72" rx="10" fill="#0c2240"/>
+            <text x="260" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Annotated Output</text>
+            <text x="260" y="370" text-anchor="middle" font-size="11" fill="#b9cade">fracture label + confidence + highlighted region</text>
+          </g>
+        </svg>
+        <p class="fig-caption">Fig. 1 — Compact view of the FractureNet pipeline (detailed architecture on the Methodology page).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Built with</span>
+      <h2>Technology stack &amp; datasets</h2>
+      <p>Standard, reproducible tooling — every component is open source and runs on a single GPU.</p>
+    </div>
+    <div class="chips" style="justify-content:center;max-width:860px;margin:0 auto 30px;">
+      <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg> Python 3.10</span>
+      <span class="chip">TensorFlow / Keras</span>
+      <span class="chip">ResNet-50 (ImageNet weights)</span>
+      <span class="chip">Grad-CAM++</span>
+      <span class="chip">OpenCV</span>
+      <span class="chip">NumPy · Pandas</span>
+      <span class="chip">Matplotlib · Seaborn</span>
+      <span class="chip">NVIDIA T4 GPU (Colab)</span>
+    </div>
+    <div class="grid-2" style="max-width:860px;margin:0 auto;">
+      <article class="card reveal">
+        <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+        <h3>MURA dataset</h3>
+        <p>Stanford's large musculoskeletal radiograph corpus — 40,561 multi-view images across seven
+          body parts, used as the primary source of labelled normal and fractured studies.</p>
+      </article>
+      <article class="card teal reveal" style="--d:.1s">
+        <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2z"/></svg></span>
+        <h3>RSNA Bone Fracture dataset</h3>
+        <p>The RSNA 2022 challenge corpus (~17,900 studies, 43,000+ images) adds real-world
+          reporting variety and improves generalization to different scanners.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2>See the system analyse an X-ray</h2>
+        <p>The interactive demo walks through the exact detect → classify → localize pipeline on sample radiographs — right in your browser.</p>
+      </div>
+      <a href="demo.html" class="btn btn-primary">Launch Live Demo
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="index.html" style="color:#fff;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">iBrandU</span>
+            <span class="brand-sub">Fracture Detection AI</span>
+          </span>
+        </a>
+        <p>Enhanced Bone Fracture Detection using Deep Learning with Fracture Type Classification and
+          Localization. Mini project by Team iBrandU, Department of Computer Science &amp; Engineering,
+          Vardhaman College of Engineering (Autonomous), affiliated to JNTUH, accredited by NAAC A++.</p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="abstract.html">Abstract &amp; Objectives</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="results.html">Results &amp; Metrics</a></li>
+          <li><a href="demo.html">Live Demo</a></li>
+          <li><a href="team.html">Team &amp; Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>perumandlasunethra@gmail.com</li>
+          <li>Ibrahim4ug@gmail.com</li>
+          <li>a.bhanuprasad@vardhaman.org</li>
+          <li>Kacharam, Shamshabad,<br>Hyderabad – 501 218, Telangana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year">2026</span> <b>Team iBrandU</b> · Batch 24MPCS-A06 · Mini Project 2026–27</div>
+      <div>Department of CSE · Vardhaman College of Engineering</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
